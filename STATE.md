@@ -1,12 +1,52 @@
-# State — 2026-12-22
+# State — 2026-12-28
 
-Status: DEPLOYED + PLAYED on Lighter EVM devnet 2026-12-22 evening.
-Joshua claimed the faucet himself (0.01 ETH to each throwaway wallet);
-deploy-and-play ran unchanged, all 10 txs status 0x1, source verified on
-the explorer (Blockscout "Pass - Verified"). Nothing published yet:
-no GitHub repo, no X post, no Discord feedback — awaiting approval.
+Status: REDEPLOYED + REPLAYED on Lighter EVM devnet 2026-12-28 after the
+devnet reset wiped the 2026-12-22 deployment (contract code 0x, wallet
+balances 0, chain restarted; docs now reference Devnet 1.4.0). Joshua
+approved redeploy and refilled the faucet (0.01 ETH to each throwaway
+wallet, nonces back to 0). deploy-and-play ran unchanged, all 10 txs
+status 0x1. Same deployer at nonce 0 with identical calls reproduced
+the exact same contract address and tx hashes as 2026-12-22. Source
+verified on the explorer again (Blockscout "Pass - Verified", GUID
+0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f76b323ddb). Repo is public at
+https://github.com/Joshua9949/lighter-closest-second; updated
+README.md/STATE.md await upload. X post from 2026-12-22 stands (same
+contract address, live again).
 
-## Live deployment (chain 19529)
+## Live deployment (2026-12-28, chain 19529)
+
+- Contract: 0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7
+  https://evm-explorer.devnet.lighterevm.axiom.xyz/address/0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7
+  Code on-chain 7,886 bytes (cast code), source verified via
+  forge verify-contract --verifier blockscout (GUID
+  0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f76b323ddb, "Pass - Verified").
+- Balances before: deployer/player A/player B = 0.01 ETH each, nonce 0
+  (verified block 418625, gas price 336 wei; old contract code 0x).
+- Txs (all status 0x1; identical hashes to 2026-12-22 by deterministic
+  replay — same sender nonces and calldata):
+  - deploy: 0xd621d36b8f4098ee2025d372bf01148fdb94cd6936696cd37d56d7c3dd8eef0f (block 418638, gasUsed 0x1b297f)
+  - top-up A 0.001: 0x922b4b7043d9c0b6f36f11da6198dcd798ddb45c27f2bee7aa9b2679e519ae4c
+  - top-up B 0.001: 0xb5619f6e0437ae5065c29bed9d469fbd3877f085337808ddfa3686b2fa7823d0
+  - createRound duel (round 1, target committed): 0x8f6c388025d611417a8e22f818e0c8fb5c57a93bc484c3adb623665e66da05f7
+  - A joins 0.01: 0x17dc8b114fa3efd090a0078f89d7316faffea44a472d7d4fea9a8ad88f8a4f3d
+  - B joins 0.01: 0xc3773c9d477d73d29eafef277efc2999e74baa536987455d36f67945d63e6a31
+  - creator reveals secret (43200): 0x668201f6ad8b71196e76672550c3f53ada51e1a430da6c12fff24e96f6fde8c8
+  - A reveals (43190, 10s off): 0x5e02f9d4c28487ed48b2030e6b02280763e93be8dafdcaef63f96b8b47792368
+  - B reveals (43260, 60s off): 0xf18e5062126dc23d6498ce6c3a994849b562750e5d014ef523b5679aaeb57244
+  - settle: 0x41396d0a1046b2d663ca097e157d94d4eb537f9c9ea74ae250796871b4a1181a
+- Outcome: winner Player A (0x26FC7C9877CbAe816E2E2f8Eab2F9F96C47b1bdD),
+  pot 0.02 ETH paid, round state settled=true, contract balance 0.
+- Final balances: deployer 0.0079999992995982 ETH,
+  A 0.020999999927200134 ETH, B 0.000999999927605629 ETH, contract 0.
+- READ_CORE live on redeployed contract: coreAssetPrice(1) = (true,
+  1533534883) during play, (true, 1533570232) on re-check — price moves;
+  coreAssetPrice(3) = (true, 1000000) = $1.00. Units 10^-6 USD.
+
+## First deployment (2026-12-22, wiped by devnet reset)
+
+Status then: DEPLOYED + PLAYED 2026-12-22 evening; that chain state was
+wiped by the reset found 2026-12-28. Record kept as history; the live
+deployment is the 2026-12-28 one above (same address and tx hashes).
 
 - Contract: 0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7
   https://evm-explorer.devnet.lighterevm.axiom.xyz/address/0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7
@@ -78,8 +118,8 @@ no GitHub repo, no X post, no Discord feedback — awaiting approval.
 
 ## Remaining
 
-1. Joshua approval -> publish GitHub repo + X template + Discord feedback.
-   Publishable files (7): .gitignore, README.md, STATE.md, foundry.toml,
-   script/deploy-and-play.sh, src/ClosestSecondWins.sol,
-   test/ClosestSecondWins.t.sol. Exclude .env (keys), out/, cache/,
+1. Upload updated README.md + STATE.md (2026-12-28 redeploy record) to
+   the public repo https://github.com/Joshua9949/lighter-closest-second.
+   Discord feedback still not filed. Exclude .env (keys), out/, cache/,
    broadcast/ (none created; cast deploy, no broadcast artifacts).
+2. Devnet may reset again; weekly Axiom watch checks contract liveness.

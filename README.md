@@ -85,21 +85,32 @@ bash script/deploy-and-play.sh  # deploy + one full Duel round on devnet
                                 # (needs .env throwaway wallets, faucet-funded)
 ```
 
-## Live deployment (2026-12-22)
+## Live deployment (2026-12-28, after devnet reset)
 
-Deployed and played on Lighter EVM devnet (chain 19529), source verified
-on the explorer:
+The devnet reset and wiped the first deployment (below), so the contract
+was redeployed and a full Duel round replayed on 2026-12-28. Same
+deployer wallet at nonce 0 with identical calls reproduced the exact
+same contract address and tx hashes. Source verified on the explorer
+(Blockscout "Pass - Verified"):
 
 - Contract: [`0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7`](https://evm-explorer.devnet.lighterevm.axiom.xyz/address/0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7)
 - Deploy tx: `0xd621d36b8f4098ee2025d372bf01148fdb94cd6936696cd37d56d7c3dd8eef0f`
+  (block 418638)
 - One full Duel round played (round 1): both players bid 0.01 ETH,
   guesses 43190 vs 43260 against secret 43200, closest (43190) won the
   0.02 ETH pot. Settle tx:
   `0x41396d0a1046b2d663ca097e157d94d4eb537f9c9ea74ae250796871b4a1181a`
 - `coreAssetPrice(1)` on the deployed contract returned a live Lighter
   Core index price via READ_CORE; `coreAssetPrice(3)` returned $1.00.
-- Full tx list and balances: [STATE.md](STATE.md). Devnet can reset, so
-  this deployment may disappear.
+- Full tx list and balances: [STATE.md](STATE.md). Devnet can reset
+  again, so this deployment may disappear too.
+
+## First deployment (2026-12-22, wiped by devnet reset)
+
+Originally deployed and played 2026-12-22 at the same contract address
+with the same tx hashes as above (deterministic replay after the reset).
+That chain state was wiped by the devnet reset found 2026-12-28 — the
+2026-12-28 deployment above is the live one.
 
 ## Honest limits
 
