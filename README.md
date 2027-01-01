@@ -46,7 +46,7 @@ helpers, and a test pins the encoding to an independently computed vector.
 - A player who does not reveal while others do forfeits their bid to the
   pot — revealing is the dominant move.
 - Tie-breaker never started → after its deadline anyone can call
-  `refundStalledTie` and every original bid is refunded.
+  `refundStalledTie` and the tied players split the whole pot (eliminated players stay eliminated). The creator cannot join their own round.
 - Known simplification: the commitment binds the join-order player index,
   so joining in the same block as another player can shift your index and
   break your reveal. Check your index in the `PlayerJoined` event. A
@@ -93,7 +93,7 @@ deployer wallet at nonce 0 with identical calls reproduced the exact
 same contract address and tx hashes. Source verified on the explorer
 (Blockscout "Pass - Verified"):
 
-- Contract: [`0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7`](https://evm-explorer.devnet.lighterevm.axiom.xyz/address/0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7)
+- Contract: [`0xb997aaa3423d5c57989832b843191e74dd6f26e3`](https://evm-explorer.devnet.lighterevm.axiom.xyz/address/0xb997aaa3423d5c57989832b843191e74dd6f26e3)
 - Deploy tx: `0xd621d36b8f4098ee2025d372bf01148fdb94cd6936696cd37d56d7c3dd8eef0f`
   (block 418638)
 - One full Duel round played (round 1): both players bid 0.01 ETH,

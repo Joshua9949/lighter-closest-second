@@ -123,3 +123,19 @@ deployment is the 2026-12-28 one above (same address and tx hashes).
    Discord feedback still not filed. Exclude .env (keys), out/, cache/,
    broadcast/ (none created; cast deploy, no broadcast artifacts).
 2. Devnet may reset again; weekly Axiom watch checks contract liveness.
+
+## Audit-fixed redeploy — 2027-01-01 (Joshua approved)
+
+Same fixes as Base (creator-join guard, push-or-credit + withdraw(),
+tie pot split among tied only, tie timing). forge 14/14.
+
+- New contract: 0xb997aaa3423d5c57989832b843191e74dd6f26e3 (8,708 B)
+  https://evm-explorer.devnet.lighterevm.axiom.xyz/address/0xb997aaa3423d5c57989832b843191e74dd6f26e3
+- Deploy tx: 0xc7c6996d66a42af7b542578bf9d6a4151b4017f568b89e05509299897fd95dde
+- Old contract 0x0fa5081a6416d84bb3c51cd4dedbd8c8f98f81f7 superseded.
+- Verification Duel round 1: creator join reverted CreatorCannotJoin
+  (0x24c5925c); A 7s off beat B 53s off, A won 0.02 devnet ETH pot,
+  contract balance 0. Settle tx
+  0x68abe712775b1f5bf122e6af4c35ed8fb7795bd6b0a0fc53fdd4a7932919051d.
+- Balances after: deployer 0.008000, A 0.021300, B 0.000700 devnet ETH.
+  B low: fund from A or faucet before next Duel.
